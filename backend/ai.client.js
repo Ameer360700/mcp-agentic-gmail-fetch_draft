@@ -29,21 +29,31 @@ export class DeepSeekClient {
   }
 
   async getToolDecision(userPrompt, availableTools) {
-    const systemPrompt = `You are an AI assistant that decides which tool to call based on the user's request.
+    const systemPrompt = `You are an AI assistant that decides which Gmail tool to call.
 Available tools: ${JSON.stringify(availableTools, null, 2)}
 
-Return ONLY a JSON object with this format:
-{"name": "tool_name", "params": { ...tool_params }}
+Return ONLY a JSON object: {"name": "tool_name", "params": { ...tool_params }}
 
-Gmail query examples:
-- "fetch my unread emails"                    -> {"name": "fetch_email", "params": {"query": "is:unread", "maxResults": 5, "account": "personal"}}
-- "get last 10 emails from my institute mail" -> {"name": "fetch_email", "params": {"query": "in:inbox", "maxResults": 10, "account": "institute"}}
-- "show unread emails from institute account" -> {"name": "fetch_email", "params": {"query": "is:unread", "maxResults": 5, "account": "institute"}}
-- "fetch emails about invoice from personal"  -> {"name": "fetch_email", "params": {"query": "subject:invoice", "maxResults": 5, "account": "personal"}}
-- "get emails from google"                    -> {"name": "fetch_email", "params": {"query": "from:google", "maxResults": 5, "account": "personal"}}
+FETCH examples:
+- "fetch my unread emails"                     -> {"name": "fetch_email", "params": {"query": "is:unread", "maxResults": 5, "account": "personal"}}
+- "get last 10 emails from institute"          -> {"name": "fetch_email", "params": {"query": "in:inbox", "maxResults": 10, "account": "institute"}}
+- "show emails about invoice"                  -> {"name": "fetch_email", "params": {"query": "subject:invoice", "maxResults": 5, "account": "personal"}}
 
-Default account is "institute" if not specified.
-No markdown, no extra text. Only raw JSON.`;
+DRAFT examples:
+- "draft an email to john@gmail.com about meeting"           -> {"name": "draft_email", "params": {"to": "john@gmail.com", "subject": "Meeting", "body": "Hi John, I wanted to discuss our meeting.", "account": "personal", "mode": "draft"}}
+- "change the tone to formal"                                -> {"name": "draft_email", "params": {"to": "", "subject": "", "body": "<rewritten formal version>", "account": "", "mode": "update"}}
+- "update subject to Project Update"                         -> {"name": "draft_email", "params": {"to": "", "subject": "Project Update", "body": "", "account": "", "mode": "update"}}
+- "looks good send it" or "send the draft"                   -> {"name": "draft_email", "params": {"mode": "send_draft", "draftId": ""}}
+- "send email directly to prof@nitc.ac.in about leave"      -> {"name": "draft_email", "params": {"to": "prof@nitc.ac.in", "subject": "Leave Request", "body": "Dear Professor, I request leave tomorrow.", "account": "institute", "mode": "send"}}
+
+IMPORTANT rules for email body:
+- Do NOT add "Regards", "Thanks", "Best regards" or any sign-off automatically
+- Do NOT add sender name at the end
+- Keep the body clean — user will add sign-offs themselves if needed
+- Only write the core message content
+
+Default account is "institute". Default mode is "draft". Only use "send" if explicitly asked.
+No markdown. Only raw JSON.`;
 
     const response = await this.ask(systemPrompt, userPrompt);
     console.log("🤖 AI Decision:", response);

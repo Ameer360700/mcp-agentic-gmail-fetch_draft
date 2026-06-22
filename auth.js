@@ -8,7 +8,10 @@ const oAuth2 = new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]
 
 const url = oAuth2.generateAuthUrl({
   access_type: "offline",
-  scope: ["https://www.googleapis.com/auth/gmail.readonly"],
+  scope: [
+  "https://www.googleapis.com/auth/gmail.readonly",
+  "https://www.googleapis.com/auth/gmail.compose"
+  ],
 });
 
 console.log("Visit this URL:\n", url);

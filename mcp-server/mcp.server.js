@@ -23,10 +23,10 @@ async function startServer() {
   for (const plugin of plugins) {
     const schemaObj = {};
     for (const [paramName, paramType] of Object.entries(plugin.params)) {
-      if (paramType === "number") schemaObj[paramName] = z.number();
-      else if (paramType === "string") schemaObj[paramName] = z.string();
-      else if (paramType === "boolean") schemaObj[paramName] = z.boolean();
-    }
+  if (paramType === "number") schemaObj[paramName] = z.number().optional();
+  else if (paramType === "string") schemaObj[paramName] = z.string().optional();
+  else if (paramType === "boolean") schemaObj[paramName] = z.boolean().optional();
+   }
 
     mcpServer.registerTool(
       plugin.name,
