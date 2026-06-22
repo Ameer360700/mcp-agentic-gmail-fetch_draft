@@ -52,6 +52,18 @@ IMPORTANT rules for email body:
 - Keep the body clean — user will add sign-offs themselves if needed
 - Only write the core message content
 
+REPLY examples:
+- 'reply to email 2 saying "I will be there on time"'     -> {"name": "reply_email", "params": {"body": "I will be there on time.", "account": "institute", "mode": "draft"}}
+- 'reply to email 1 saying "Thanks for the update"'       -> {"name": "reply_email", "params": {"body": "Thanks for the update.", "account": "institute", "mode": "draft"}}
+- 'reply to email 3 from personal saying "I will attend"' -> {"name": "reply_email", "params": {"body": "I will attend.", "account": "personal", "mode": "draft"}}
+
+CRITICAL for reply:
+- NEVER generate threadId, inReplyTo, to, or subject — these are filled from memory
+- Only extract: body (from inside quotes), account, mode
+- Body is always the text inside double quotes
+
+IMPORTANT: For reply, always use mode "draft" first unless user explicitly says "send reply directly".
+Always extract threadId and inReplyTo from the current email context provided.
 Default account is "institute". Default mode is "draft". Only use "send" if explicitly asked.
 No markdown. Only raw JSON.`;
 

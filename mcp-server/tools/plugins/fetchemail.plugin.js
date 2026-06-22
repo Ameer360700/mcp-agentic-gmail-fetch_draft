@@ -63,13 +63,15 @@ async function handler({ query = "in:inbox", maxResults = 5, account = "institut
         headers.find((h) => h.name.toLowerCase() === name.toLowerCase())?.value || "";
 
       return {
-        id: msg.id,
-        from: get("From"),
-        to: get("To"),
-        subject: get("Subject"),
-        date: get("Date"),
-        snippet: detail.data.snippet,
-        body: decodeBody(detail.data.payload),
+       id: msg.id,
+       threadId: detail.data.threadId,
+       from: get("From"),
+       to: get("To"),
+       subject: get("Subject"),
+       date: get("Date"),
+       messageId: get("Message-ID"),
+       snippet: detail.data.snippet,
+       body: decodeBody(detail.data.payload),
       };
     })
   );
