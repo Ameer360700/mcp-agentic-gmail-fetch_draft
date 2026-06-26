@@ -12,7 +12,7 @@ function getAuthClient(account = "institute") {
   );
   const { client_secret, client_id, redirect_uris } = credentials.installed;
   const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]);
-
+ 
   const tokenFile = account === "personal" ? "token.personal.json" : "token.institute.json";
   const token = JSON.parse(
     fs.readFileSync(path.join(__dirname, `../../../${tokenFile}`), "utf8")

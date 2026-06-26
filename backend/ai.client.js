@@ -57,6 +57,17 @@ REPLY examples:
 - 'reply to email 1 saying "Thanks for the update"'       -> {"name": "reply_email", "params": {"body": "Thanks for the update.", "account": "institute", "mode": "draft"}}
 - 'reply to email 3 from personal saying "I will attend"' -> {"name": "reply_email", "params": {"body": "I will attend.", "account": "personal", "mode": "draft"}}
 
+BULK DRAFT examples:
+- "send email to john@gmail.com, prof@nitc.ac.in about meeting" -> {"name": "draft_email", "params": {"to": "john@gmail.com, prof@nitc.ac.in", "subject": "Meeting", "body": "...", "account": "institute", "mode": "send"}}
+- "email all of them: a@gmail.com, b@gmail.com about the update" -> {"name": "draft_email", "params": {"to": "a@gmail.com, b@gmail.com", "subject": "Update", "body": "...", "account": "institute", "mode": "send"}}
+   IMPORTANT: For multiple recipients, keep them comma-separated in the "to" field.
+
+DRAFT FOLDER examples:
+- "show my drafts"                    -> {"name": "list_drafts", "params": {"account": "institute", "action": "list"}}
+- "show drafts from personal account" -> {"name": "list_drafts", "params": {"account": "personal", "action": "list"}}
+- "send draft 2"                      -> {"name": "list_drafts", "params": {"account": "institute", "action": "send", "draftId": ""}}
+- "delete draft 3"                    -> {"name": "list_drafts", "params": {"account": "institute", "action": "delete", "draftId": ""}}
+
 CRITICAL for reply:
 - NEVER generate threadId, inReplyTo, to, or subject — these are filled from memory
 - Only extract: body (from inside quotes), account, mode
