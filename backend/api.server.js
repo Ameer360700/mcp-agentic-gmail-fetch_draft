@@ -291,6 +291,9 @@ app.post("/api/chat", async (req, res) => {
       const { email, index } = getEmailByNumber(prompt);
       if (email) {
         targetEmail = email;
+        console.log("Target email threadId:", targetEmail.threadId);
+        console.log("Target email messageId:", targetEmail.messageId);
+        console.log("Target email from:", targetEmail.from);
         targetIndex = index;
       } else if (session.lastFetchedEmails.length > 0) {
         return res.json({
@@ -306,11 +309,19 @@ app.post("/api/chat", async (req, res) => {
       decision.params.subject = targetEmail.subject;
       decision.params.threadId = targetEmail.threadId;
       decision.params.inReplyTo = targetEmail.messageId;
-      decision.params.account = decision.params.account || "institute";
+      // Auto-detect account from email domain
+      if (!decision.params.account || decision.params.account === "institute") {
+      const fromEmail = targetEmail.from?.toLowerCase() || "";
+      if (fromEmail.includes("nitc") || fromEmail.includes("ac.in")) {
+          decision.params.account = "institute";
+          } else {
+            decision.params.account = "personal";
+          }
+        }
 
       const rawResult = await mcp.callTool("reply_email", decision.params);
       const resultData = JSON.parse(rawResult);
-
+      
       session.currentDraft = {
         to: decision.params.to,
         subject: decision.params.subject,
